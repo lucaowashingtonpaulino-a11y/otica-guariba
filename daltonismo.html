@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de Daltonismo · Ótica Guariba</title>
+<meta name="description" content="Triagem online da percepção de cores com as pranchas originais de Ishihara. Não é diagnóstico: agende uma avaliação visual na Ótica Guariba, em Guariba-SP.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" rel="stylesheet">
+<script>try{var z=+localStorage.getItem("og-fs");if(z>1&&z<=1.5){document.documentElement.style.setProperty("--fs",z);document.documentElement.classList.add("fs-up")}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/ishihara/placa-01.jpg">
+</head>
+<body class="cv-page">
+
+<a class="skip" href="#teste">Pular para o teste</a>
+
+<header class="top glass">
+  <a href="index.html" class="top__logo" aria-label="Ótica Guariba, página inicial"><img src="assets/logo.png" alt="Óticas Guariba" width="800" height="232"></a>
+  <nav class="top__nav" aria-label="Principal">
+    <a href="index.html#oculos">Óculos</a>
+    <a href="index.html#exame">Exame de vista</a>
+    <a href="daltonismo.html" aria-current="page">Teste de Daltonismo</a>
+    <a href="index.html#loja">A loja</a>
+  </nav>
+  <a class="bag-btn" href="index.html#sacola">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Sacola</span><b class="bag-count">0</b>
+  </a>
+</header>
+
+<main class="cv" id="teste">
+
+  <!-- 1. Início -->
+  <section class="cv__screen cv__intro" data-screen="intro" aria-labelledby="cv-title">
+    <h1 id="cv-title">Descubra como você enxerga as cores</h1>
+    <p class="cv__lead">Você vai ver 12 pranchas originais do teste de Ishihara, criado em 1917 para identificar dificuldades na distinção entre vermelho e verde. Em cada uma, digite o número que enxergar.</p>
+    <p class="cv__warn"><strong>Isto é uma triagem, não um diagnóstico médico.</strong> O resultado indica apenas se vale a pena procurar uma avaliação profissional.</p>
+
+    <h2 class="cv__h2">Antes de começar</h2>
+    <ul class="cv__check">
+      <li>Brilho da tela alto, sem modo noturno, filtro de luz azul ou True Tone.</li>
+      <li>Ambiente claro, de preferência com luz do dia.</li>
+      <li>Celular com o braço estendido; computador a cerca de 75 cm.</li>
+      <li>Se você usa óculos no dia a dia, use-os.</li>
+      <li>Olhe cada prancha por uns 3 segundos e responda o que vir primeiro.</li>
+    </ul>
+    <button class="btn btn--gold cv__start" type="button" data-start>Iniciar teste</button>
+    <p class="note">Suas respostas não são salvas nem enviadas. Elas somem quando você fecha a página.</p>
+  </section>
+
+  <!-- 2. Teste -->
+  <section class="cv__screen cv__test" data-screen="test" hidden aria-labelledby="cv-q">
+    <div class="cv__bar" role="progressbar" aria-label="Progresso do teste" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><i></i></div>
+    <div class="cv__stage">
+      <figure class="cv__plate">
+        <img src="assets/ishihara/placa-01.jpg" width="900" height="900" alt="">
+      </figure>
+      <form class="cv__answer" novalidate>
+        <p class="cv__count" id="cv-q" aria-live="polite">Pergunta 1 de 12</p>
+        <label class="cv__label" for="cv-input">Qual número você vê?</label>
+        <input class="cv__input" id="cv-input" name="n" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="next" aria-describedby="cv-hint">
+        <p class="cv__hint" id="cv-hint">Digite o número ou escolha "Não consigo identificar".</p>
+        <button class="btn btn--gold" type="submit" data-confirm disabled>Confirmar</button>
+        <button class="btn btn--line" type="button" data-none>Não consigo identificar</button>
+        <button class="cv__restart" type="button" data-restart>Reiniciar teste</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. Resultado -->
+  <section class="cv__screen cv__result" data-screen="result" hidden aria-labelledby="cv-r-title" tabindex="-1">
+    <p class="cv__kicker">Resultado da triagem</p>
+    <h1 id="cv-r-title" data-r-title></h1>
+    <p class="cv__lead" data-r-text></p>
+    <p class="cv__score" data-r-score></p>
+    <p class="cv__warn" data-r-demo hidden>A primeira prancha, que quase todas as pessoas leem como 12, não foi identificada. Isso pode indicar que a tela, o brilho ou a iluminação interferiram no teste.</p>
+    <aside class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Quer entender melhor sua percepção das cores?</h2>
+      <p>Faça uma avaliação visual com profissionais e descubra quais cuidados são indicados para sua visão.</p>
+      <a class="btn btn--gold cta__btn" data-wa href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Agendar avaliação visual
+      </a>
+    </aside>
+    <button class="cv__again" type="button" data-restart>Refazer teste</button>
+    <details class="cv__fine">
+      <summary><strong>Importante:</strong> este teste não substitui a avaliação oftalmológica nem o teste aplicado por um profissional.</summary>
+      <p>Ele não define o tipo nem o grau de uma alteração. O brilho, a calibração e a qualidade da tela, além da luz do ambiente, alteram as cores das pranchas e podem mudar o resultado. Alterações azul-amarelo e alterações adquiridas (causadas por doenças ou medicamentos) não são avaliadas por estas pranchas.</p>
+    </details>
+  </section>
+
+  <p class="cv__credit note">Pranchas: Shinobu Ishihara, <i>The series of plates designed as tests for colour-blindness</i>, edição completa, Kanehara &amp; Co., 1937. Digitalização: <a href="https://dl.ndl.go.jp/pid/1679359" target="_blank" rel="noopener">Biblioteca Nacional da Dieta do Japão</a>, domínio público. As imagens são exibidas sem ajustes de cor.</p>
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <img src="assets/logo.png" alt="Óticas Guariba" width="800" height="232" loading="lazy">
+      <p data-edit="Rodapé: descrição da loja">Óculos de grau, solares e lentes em Guariba-SP. Exame de vista com optometrista.</p>
+      <a class="btn btn--gold foot__wa" href="https://wa.me/551632319306?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20%C3%93tica%20Guariba." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <nav class="foot__col" aria-label="Site">
+      <h2>Site</h2>
+      <a href="index.html#oculos">Óculos</a>
+      <a href="produtos.html">Todos os produtos</a>
+      <a href="index.html#exame">Exame de vista</a>
+      <a href="index.html#optometrista">Optometrista</a>
+      <a href="index.html#lentes">Tipos de lente</a>
+      <a href="index.html#avaliacoes">Avaliações</a>
+      <a href="daltonismo.html">Teste de Daltonismo</a>
+      <a href="index.html#loja">A loja</a>
+      <a href="index.html#promocoes">Promoções no WhatsApp</a>
+    </nav>
+    <div class="foot__col">
+      <h2>Contato</h2>
+      <a href="https://wa.me/551632319306" target="_blank" rel="noopener">WhatsApp da loja · (16) 3231-9306</a>
+      <a href="tel:+551632319306">Ligar · (16) 3231-9306</a>
+      <a href="https://wa.me/5516997080278" target="_blank" rel="noopener">Exame com o Tiago · (16) 99708-0278</a>
+      <a href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">Rua Nove de Julho, 782, Centro<br>Guariba-SP</a>
+      <p>Seg a sex, 8h30 às 18h · Sáb, 9h às 13h</p>
+    </div>
+    <div class="foot__col">
+      <h2>Redes</h2>
+      <a class="foot__social" href="https://www.instagram.com/oticaguariba/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @oticaguariba
+      </a>
+      <a class="foot__social" href="https://www.instagram.com/tiagocabraloptometrista/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @tiagocabraloptometrista
+      </a>
+      <a class="foot__social" href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Google · 5,0 ★
+      </a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <p>© Ótica Guariba</p>
+    <p class="note">Os itens da sacola ficam só neste aparelho até você enviar o pedido.</p>
+  </div>
+</footer>
+
+<noscript><p class="cv__noscript">O teste precisa de JavaScript ativado para funcionar.</p></noscript>
+<script src="daltonismo.js" type="module"></script>
+<script src="nav.js" type="module"></script>
+</body>
+</html>

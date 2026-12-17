@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ótica Guariba · Óculos de grau e exame de vista em Guariba-SP</title>
+<meta name="description" content="Óculos de grau com preço na vitrine, pedido pelo WhatsApp e exame de vista agendado. Rua Nove de Julho, 782, Centro, Guariba-SP.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" rel="stylesheet">
+<script>try{var z=+localStorage.getItem("og-fs");if(z>1&&z<=1.5){document.documentElement.style.setProperty("--fs",z);document.documentElement.classList.add("fs-up")}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Optician","name":"Ótica Guariba","telephone":"+55-16-3231-9306",
+ "address":{"@type":"PostalAddress","streetAddress":"Rua Nove de Julho, 782","addressLocality":"Guariba","addressRegion":"SP","postalCode":"14840-000","addressCountry":"BR"},
+ "geo":{"@type":"GeoCoordinates","latitude":-21.3582866,"longitude":-48.2255044},
+ "sameAs":["https://www.instagram.com/oticaguariba/"]}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#oculos">Pular para os óculos</a>
+
+<header class="top glass" data-glass>
+  <a href="#inicio" class="top__logo" aria-label="Ótica Guariba, início"><img src="assets/logo.png" alt="Óticas Guariba" width="800" height="232"></a>
+  <nav class="top__nav" aria-label="Principal">
+    <a href="#oculos">Óculos</a>
+    <a href="#exame">Exame de vista</a>
+    <a href="daltonismo.html">Teste de Daltonismo</a>
+    <a href="#loja">A loja</a>
+  </nav>
+  <button class="bag-btn" type="button" aria-controls="bag" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Sacola</span><b class="bag-count" aria-live="polite">0</b>
+  </button>
+</header>
+
+<main>
+  <!-- ESTADO 01: visão normal -->
+  <section class="hero" id="inicio">
+    <div class="hero__photo" aria-hidden="true">
+      <div class="hero__media">
+        <!-- vídeo: Kaboompics / Pexels 8136669 (licença Pexels, uso livre). Dois players para emendar o loop com fusão. -->
+        <video class="hero__video is-on" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video class="hero__video" src="assets/hero.mp4" muted loop playsinline preload="auto"></video>
+      </div>
+      <span class="rays"></span>
+    </div>
+    <div class="hero__copy">
+      <img class="hero__logo" src="assets/logo.png" alt="Óticas Guariba" width="800" height="232">
+      <h1 class="hero__title">Ver bem<br>muda tudo.</h1>
+      <p class="hero__lead" data-edit="Início: frase de apoio">Descubra como a escolha certa transforma sua maneira de enxergar o mundo.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#experiencia">Descubra a experiência</a>
+        <a class="btn btn--line" href="#oculos">Conheça nossos óculos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADOS 02–06: a experiência do foco -->
+  <section class="focus" id="experiencia" aria-label="Experiência: você consegue enxergar?">
+    <div class="focus__stage">
+      <p class="focus__text focus__text--blur" aria-hidden="true">
+        <span>Enxergar</span> <span>bem</span> <span>é</span> <span>descobrir</span> <span>um</span> <span>novo</span> <span>mundo.</span>
+      </p>
+      <p class="focus__text focus__text--sharp">
+        <span>Enxergar</span> <span>bem</span> <span>é</span> <span>descobrir</span> <span>um</span> <span>novo</span> <span>mundo.</span>
+      </p>
+
+      <div class="bubble bubble--q" aria-hidden="true">Você consegue enxergar o que está escrito?</div>
+      <div class="bubble bubble--a" aria-hidden="true">E agora?</div>
+
+      <div class="specs" aria-hidden="true">
+        <!-- armação aviador (linhas pretas) pintada de ouro pelo filtro #gold -->
+        <img class="specs__frame" src="assets/oculos-aviador.png" alt="" width="512" height="512">
+        <span class="lens lens--l" data-glass data-glass-round></span>
+        <span class="lens lens--r" data-glass data-glass-round></span>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <!-- cor = ouro da marca; alpha = alpha − 1,2 × luminância: linha preta fica, fundo branco some -->
+        <filter id="gold" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .70  0 0 0 0 0  -.255 -.858 -.087 1 0"/>
+        </filter>
+      </svg>
+
+      <div class="focus__end">
+        <h2 class="focus__end-title">Enxergar bem muda tudo.</h2>
+        <a class="btn btn--gold" href="#oculos">Encontre o seu</a>
+      </div>
+
+      <p class="scroll-hint" aria-hidden="true"><i></i><span class="scroll-hint__mouse">A animação passa sozinha · role a tela para controlar</span><span class="scroll-hint__touch">A animação passa sozinha · arraste para controlar</span></p>
+      <a class="focus__skip" href="#oculos">Pular experiência</a>
+      <span class="focus__bar" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="shop" id="oculos" aria-labelledby="shop-title">
+    <div class="shop__head">
+      <h2 id="shop-title" data-edit="Óculos: título">Armações de grau</h2>
+      <p><span data-count>17</span> modelos da linha Receituário OG, com o preço da vitrine da loja. Escolha, coloque na sacola e finalize com a equipe pelo WhatsApp.</p>
+      <a class="shop__all" href="produtos.html">Ver todos os produtos <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="shop__stage" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Modelos de armação. Use as setas do teclado para trocar e Enter para ver detalhes.">
+      <canvas class="shop__gl" aria-hidden="true"></canvas>
+      <button class="rail-btn rail-btn--prev" type="button" aria-label="Modelo anterior">‹</button>
+      <button class="rail-btn rail-btn--next" type="button" aria-label="Próximo modelo">›</button>
+    </div>
+    <div class="shop__info" aria-live="polite">
+      <p class="shop__n" data-i>01/17</p>
+      <h3>Receituário OG <small data-ref></small></h3>
+      <p class="shop__price" data-price></p>
+      <div class="shop__actions">
+        <button class="btn btn--gold" type="button" data-add>Colocar na sacola</button>
+        <button class="btn btn--line" type="button" data-open>Ver detalhes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA: TESTE DE DALTONISMO -->
+  <section class="cvcta" id="teste-de-cores" aria-labelledby="cvcta-title">
+    <a class="cvcta__plate" href="daltonismo.html" tabindex="-1" aria-hidden="true">
+      <canvas width="640" height="640"></canvas>
+    </a>
+    <div class="cvcta__copy">
+      <h2 id="cvcta-title" data-edit="Teste de cores: título">Você consegue distinguir todas as cores?</h2>
+      <p data-edit="Teste de cores: texto">Descubra como você enxerga as cores com nosso teste interativo.</p>
+      <a class="btn btn--gold" href="daltonismo.html">Fazer teste de daltonismo</a>
+      <p class="note">Leva cerca de 2 minutos. É uma triagem com as pranchas originais de Ishihara, não um diagnóstico.</p>
+    </div>
+  </section>
+
+  <!-- EXAME DE VISTA -->
+  <section class="exam" id="exame" aria-labelledby="exam-title">
+    <div class="exam__chart" aria-hidden="true">
+      <div class="chart" style="--blur:0px">
+        <span class="l1">E</span><span class="l2">F P</span><span class="l3">T O Z</span><span class="l4">L P E D</span><span class="l5">P E C F D</span><span class="l6">E D F C Z P</span><span class="l7">F E L O P Z D</span>
+      </div>
+    </div>
+    <div class="exam__copy">
+      <h2 id="exam-title" data-edit="Exame: título">Exame de vista sem complicação.</h2>
+      <p data-edit="Exame: texto">Letras de longe embaçadas, dor de cabeça no fim do dia ou vista cansada no celular são sinais comuns de que está na hora de um exame.</p>
+      <ol class="steps">
+        <li><b>Agende pela ótica</b><span>Marque seu exame pelo WhatsApp da loja.</span></li>
+        <li><b>Com optometrista</b><span>Com o Tiago Cabral, a poucos passos da loja.</span></li>
+        <li><b>Receita na mão</b><span>Você sai com a receita para escolher as lentes.</span></li>
+      </ol>
+      <a class="btn btn--gold cta__btn exam__quote" data-wa="Olá! Gostaria de solicitar um orçamento do exame de vista." href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Solicitar orçamento
+      </a>
+      <label class="sim">
+        <span>Arraste para simular a miopia</span>
+        <input type="range" min="0" max="10" step="0.1" value="0" data-sim>
+        <span class="sim__ends"><small>Visão nítida</small><small>Visão embaçada de longe</small></span>
+      </label>
+      <p class="note">Simulação ilustrativa. Não é um teste e não substitui a avaliação de um profissional.</p>
+      <aside class="cta" hidden aria-live="polite" aria-labelledby="sim-cta-title">
+        <h3 id="sim-cta-title">Sua visão merece atenção!</h3>
+        <p>Percebe dificuldade para enxergar objetos distantes? Agende uma avaliação e conheça as melhores soluções para sua visão.</p>
+        <a class="btn btn--gold cta__btn" data-wa="Olá! Usei o simulador do site e gostaria de agendar um exame de vista." href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Agendar exame de vista
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRANSIÇÃO EM PARALLAX -->
+  <div class="plx" aria-hidden="true">
+    <img class="plx__l plx__bg" data-d="50" src="assets/loja/interior.jpg" alt="" loading="lazy">
+    <i class="plx__l plx__ring" data-d="25"></i>
+    <p class="plx__l plx__title" data-d="8">Visão além<br>do grau</p>
+    <img class="plx__l plx__front" data-d="-28" src="assets/tiago/tiago-oclusor.png" alt="" loading="lazy">
+    <i class="plx__fade"></i>
+  </div>
+
+  <!-- OPTOMETRISTA (dados: ../04-credibilidade.md) -->
+  <section class="opto" id="optometrista" aria-labelledby="opto-title">
+    <div class="opto__photo">
+      <img src="assets/tiago/tiago-sentado.png" alt="Tiago Cabral, optometrista" width="720" height="894" loading="lazy">
+      <a class="opto__badge" href="https://www.google.com/maps?cid=1494786634697601612" target="_blank" rel="noopener">
+        <b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><small>80 avaliações no Google</small>
+      </a>
+    </div>
+    <div class="opto__copy">
+      <p class="opto__role">Optometrista</p>
+      <h2 id="opto-title">Tiago Cabral</h2>
+      <p class="opto__lead" data-edit="Optometrista: apresentação">É ele quem faz o exame de vista dos clientes da Ótica Guariba, no consultório a poucos passos da loja.</p>
+      <ul class="opto__tags">
+        <li>Optometria comportamental</li><li>Infantil e adulto</li><li>Neurodivergências</li><li>Terapia visual</li>
+      </ul>
+      <figure class="quote">
+        <blockquote>“[…] nem o oftalmologista tinha feito uma consulta tão detalhada. O Tiago super atencioso e simpático […]”</blockquote>
+        <figcaption>Reginalda R., no Google</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“O Tiago é um ótimo profissional, fiz tratamento com ele e posso garantir, fiquei muito feliz com o resultado […]”</blockquote>
+        <figcaption>Adão G., no Google</figcaption>
+      </figure>
+      <dl class="opto__info">
+        <div><dt>Consultório</dt><dd>Av. Dr. Sobral Neto, 231, Centro</dd></div>
+        <div><dt>Horário</dt><dd>Seg a sex, 9h às 17h30 (pausa das 11h30 às 14h, exceto quarta) · Sáb, 9h às 12h</dd></div>
+      </dl>
+      <div class="opto__actions">
+        <a class="btn btn--gold cta__btn" href="https://wa.me/5516997080278?text=Ol%C3%A1%2C%20Tiago!%20Vim%20pelo%20site%20da%20%C3%93tica%20Guariba%20e%20gostaria%20de%20agendar%20um%20exame%20de%20vista." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Agendar exame com o Tiago
+        </a>
+        <a class="btn btn--line" href="https://www.instagram.com/tiagocabraloptometrista/" target="_blank" rel="noopener">@tiagocabraloptometrista</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOS DE LENTE (conteúdo e fontes: ../03-lentes.md) -->
+  <section class="lz" id="lentes" aria-labelledby="lz-title" style="--steps:6">
+    <div class="lz__track"><div class="lz__pin">
+      <div class="lz__head">
+        <h2 id="lz-title" data-edit="Lentes: título">Escolha a lente certa</h2>
+        <p>Role para ver o que cada uma faz.</p>
+      </div>
+      <!-- foto: Helena Lopes / Pexels 4409321 (licença Pexels). Fora da lente = olho sem correção; dentro = com a lente. -->
+      <div class="lz__stage" data-step="0" aria-hidden="true">
+        <img class="lz__out" src="assets/lentes-paisagem.jpg" alt="" loading="lazy">
+        <img class="lz__out lz__out--near" src="assets/lentes-paisagem.jpg" alt="" loading="lazy">
+        <div class="lz__lens">
+          <img class="lz__in" src="assets/lentes-paisagem.jpg" alt="" loading="lazy">
+          <img class="lz__refl" src="assets/loja/interior.jpg" alt="" loading="lazy">
+          <div class="lz__fx lz__fx--zones"><span>Longe</span><span>Meia distância</span><span>Perto</span></div>
+          <div class="lz__fx lz__fx--glare"><span>Sem antirreflexo</span><span>Com antirreflexo</span></div>
+        </div>
+        <p class="lz__tag lz__tag--0">Sem óculos</p>
+        <p class="lz__tag lz__tag--3">UV400 · mesmo transparente</p>
+        <p class="lz__tag lz__tag--4">Ao sol</p>
+        <p class="lz__tag lz__tag--5">Leve e resistente a impacto</p>
+      </div>
+      <ol class="lz__steps">
+        <li><h3>Monofocal</h3><p>Um grau só, para longe ou para perto. É a lente mais comum para miopia, hipermetropia e astigmatismo.</p></li>
+        <li><h3>Multifocal</h3><p>Longe, meia distância e perto na mesma lente, sem a linha da bifocal. Indicada para a vista cansada que costuma aparecer depois dos 40.</p></li>
+        <li><h3>Antirreflexo</h3><p>Tratamento que tira os reflexos da lente. Você enxerga com mais contraste, principalmente à noite, e seus olhos aparecem nas fotos.</p></li>
+        <li><h3>Filtro UV</h3><p>Bloqueia os raios UVA e UVB. Procure o UV400, que protege até 400 nanômetros. A cor da lente não indica proteção: uma lente transparente pode filtrar 100% do UV.</p></li>
+        <li><h3>Fotossensível</h3><p>Escurece no sol e volta a clarear em ambientes internos: um óculos só para dentro e fora de casa. Dentro do carro escurece pouco, porque o para-brisa já bloqueia parte do UV.</p></li>
+        <li><h3>Policarbonato</h3><p>Material mais leve e muito mais resistente a impacto que a resina comum, com proteção UV no próprio material. Boa escolha para crianças, esporte e armações sem aro.</p></li>
+      </ol>
+      <p class="scroll-hint" aria-hidden="true"><i></i><span class="scroll-hint__mouse">A animação passa sozinha · role a tela para controlar</span><span class="scroll-hint__touch">A animação passa sozinha · arraste para controlar</span></p>
+      <div class="lz__dots" aria-label="Tipos de lente"></div>
+    </div></div>
+    <div class="lz__end">
+      <p data-edit="Lentes: texto final">A lente certa depende da sua receita e da sua rotina. A equipe ajuda você a escolher.</p>
+      <a class="btn btn--gold cta__btn" data-wa="Olá! Gostaria de um orçamento de lentes para meus óculos." href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Pedir orçamento de lentes
+      </a>
+    </div>
+  </section>
+
+  <!-- TRANSIÇÃO EM PARALLAX -->
+  <div class="plx" aria-hidden="true">
+    <img class="plx__l plx__bg" data-d="50" src="assets/loja/fachada.jpg" alt="" loading="lazy">
+    <i class="plx__l plx__ring plx__ring--big" data-d="25"></i>
+    <p class="plx__l plx__title" data-d="8">Nota 5,0<br>no Google</p>
+    <img class="plx__l plx__front plx__front--logo" data-d="-28" src="assets/logo.png" alt="" loading="lazy">
+    <i class="plx__fade"></i>
+  </div>
+
+  <!-- CREDIBILIDADE (dados: ../04-credibilidade.md) -->
+  <section class="trust" id="avaliacoes" aria-labelledby="trust-title">
+    <!-- túnel: os cartões vêm do fundo em direção à tela conforme a rolagem (app.js) -->
+    <div class="tun" style="--n:11">
+      <div class="tun__pin">
+        <i class="tun__ring" aria-hidden="true"></i><i class="tun__ring tun__ring--b" aria-hidden="true"></i>
+        <div class="tun__title">
+          <a class="trust__score" href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">
+            <b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><small>771 avaliações no Google</small>
+          </a>
+          <h2 id="trust-title" data-edit="Avaliações: título">Quem compra, recomenda.</h2>
+        </div>
+        <p class="scroll-hint" aria-hidden="true"><i></i><span class="scroll-hint__mouse">A animação passa sozinha · role a tela para controlar</span><span class="scroll-hint__touch">A animação passa sozinha · arraste para controlar</span></p>
+        <div class="tun__space">
+          <img class="tun__card" src="assets/loja/interior.jpg" alt="Interior da Ótica Guariba, com balcão e vitrines" loading="lazy">
+          <figure class="tun__card tun__quote"><blockquote>“Excelente atendimento do início ao fim! […] Meus óculos ficaram prontos conforme o combinado […]”</blockquote><figcaption>José Carlos R.</figcaption></figure>
+          <img class="tun__card" src="assets/loja/fachada.jpg" alt="Fachada da Ótica Guariba na Rua Nove de Julho" loading="lazy">
+          <figure class="tun__card tun__quote"><blockquote>“Atendimento excelente, ambiente acolhedor e preços que cabem no bolso.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+          <img class="tun__card" src="assets/loja/embalagem.jpg" alt="Sacola, estojo e óculos com a marca da Ótica Guariba" loading="lazy">
+          <figure class="tun__card tun__quote"><blockquote>“Fui apenas para pesquisar valores, mas o atendimento excelente e a facilidade de pagamento me fez sair com meu óculos já encomendado! Prazo de entrega cumprido!”</blockquote><figcaption>Eliane S.</figcaption></figure>
+          <img class="tun__card" src="assets/loja/10-anos.jpg" alt="Arte comemorativa dos 10 anos da Ótica Guariba" loading="lazy">
+          <figure class="tun__card tun__quote"><blockquote>“Produtos de boa qualidade e tudo bem rápido para entrega dos óculos.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+          <img class="tun__card" src="assets/loja/estojo.jpg" alt="Estojo rosa e óculos da Ótica Guariba" loading="lazy">
+          <figure class="tun__card tun__quote"><blockquote>“[…] desde o primeiro contato, o exame feito por um excelente profissional (Tiago) com aparelhos e equipamentos de ponta, até a entrega dos óculos!”</blockquote><figcaption>Sérgio S.</figcaption></figure>
+          <figure class="tun__card tun__quote"><blockquote>“Super recomendo essa equipe linda, vcs são show.”</blockquote><figcaption>Avaliação no Google</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="trust__social">
+      <a class="ig" href="https://www.instagram.com/oticaguariba/" target="_blank" rel="noopener">
+        <img src="assets/logo.png" alt="" width="800" height="232"><span><b>@oticaguariba</b><small>6 mil seguidores</small></span>
+      </a>
+      <a class="ig" href="https://www.instagram.com/tiagocabraloptometrista/" target="_blank" rel="noopener">
+        <img class="ig__face" src="assets/tiago/tiago-foroptero.png" alt=""><span><b>@tiagocabraloptometrista</b><small>3,3 mil seguidores</small></span>
+      </a>
+      <a class="btn btn--line" href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">Ver todas as avaliações</a>
+    </div>
+    <p class="trust__note">Avaliações e números do Google e do Instagram em dezembro de 2026.</p>
+  </section>
+
+  <!-- A LOJA -->
+  <section class="store" id="loja" aria-labelledby="store-title">
+    <div class="store__copy">
+      <h2 id="store-title" data-edit="A loja: título">Venha nos visitar.</h2>
+      <address>Rua Nove de Julho, 782<br>Centro · Guariba-SP<br>14840-000</address>
+      <p class="store__hours">Seg a sex, 8h30 às 18h · Sáb, 9h às 13h<br>(16) 3231-9306 · acessível para cadeira de rodas</p>
+      <div class="store__links">
+        <a class="btn btn--gold" href="https://www.google.com/maps/dir/?api=1&destination=%C3%93tica+Guariba,+R.+Nove+de+Julho,+782+-+Centro,+Guariba+-+SP" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn btn--line" data-wa="Olá! Vim pelo site da Ótica Guariba." href="#">Falar no WhatsApp</a>
+      </div>
+      <a class="insta" href="https://www.instagram.com/oticaguariba/" target="_blank" rel="noopener">
+        <img src="assets/mascote.png" alt="" width="668" height="799" loading="lazy">
+        <span>Acompanhe a Ótica Guariba no Instagram<br><b>@oticaguariba</b></span>
+      </a>
+    </div>
+    <div class="store__map">
+      <iframe title="Mapa: Ótica Guariba, Rua Nove de Julho, 782" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=%C3%93tica+Guariba,+Rua+Nove+de+Julho,+782,+Guariba+-+SP&ll=-21.3582866,-48.2255044&z=17&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- PROMOÇÕES (pedido de entrada na lista vai direto para o WhatsApp da loja; o site não guarda nada) -->
+  <section class="promo" id="promocoes" aria-labelledby="promo-title">
+    <div class="promo__copy">
+      <h2 id="promo-title" data-edit="Promoções: título">Receba promoções exclusivas.</h2>
+      <p data-edit="Promoções: texto">Deixe seu nome e peça para entrar na lista de promoções da Ótica Guariba pelo WhatsApp.</p>
+    </div>
+    <form class="promo__form glass" novalidate>
+      <label class="field">Seu nome<input name="nome" autocomplete="given-name" required maxlength="60"></label>
+      <label class="promo__ok"><input type="checkbox" name="ok" required> <span>Aceito receber promoções da Ótica Guariba no meu WhatsApp. Posso pedir para sair quando quiser.</span></label>
+      <p class="promo__err" role="alert" hidden></p>
+      <button class="btn btn--gold" type="submit">Pedir pelo WhatsApp</button>
+      <p class="note">Abre o WhatsApp com a mensagem pronta para a loja. Seu número fica só nessa conversa; o site não guarda seus dados.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <img src="assets/logo.png" alt="Óticas Guariba" width="800" height="232" loading="lazy">
+      <p data-edit="Rodapé: descrição da loja">Óculos de grau, solares e lentes em Guariba-SP. Exame de vista com optometrista.</p>
+      <a class="btn btn--gold foot__wa" href="https://wa.me/551632319306?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20%C3%93tica%20Guariba." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <nav class="foot__col" aria-label="Site">
+      <h2>Site</h2>
+      <a href="#oculos">Óculos</a>
+      <a href="produtos.html">Todos os produtos</a>
+      <a href="#exame">Exame de vista</a>
+      <a href="#optometrista">Optometrista</a>
+      <a href="#lentes">Tipos de lente</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="daltonismo.html">Teste de Daltonismo</a>
+      <a href="#loja">A loja</a>
+      <a href="#promocoes">Promoções no WhatsApp</a>
+    </nav>
+    <div class="foot__col">
+      <h2>Contato</h2>
+      <a href="https://wa.me/551632319306" target="_blank" rel="noopener">WhatsApp da loja · (16) 3231-9306</a>
+      <a href="tel:+551632319306">Ligar · (16) 3231-9306</a>
+      <a href="https://wa.me/5516997080278" target="_blank" rel="noopener">Exame com o Tiago · (16) 99708-0278</a>
+      <a href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">Rua Nove de Julho, 782, Centro<br>Guariba-SP</a>
+      <p>Seg a sex, 8h30 às 18h · Sáb, 9h às 13h</p>
+    </div>
+    <div class="foot__col">
+      <h2>Redes</h2>
+      <a class="foot__social" href="https://www.instagram.com/oticaguariba/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @oticaguariba
+      </a>
+      <a class="foot__social" href="https://www.instagram.com/tiagocabraloptometrista/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @tiagocabraloptometrista
+      </a>
+      <a class="foot__social" href="https://www.google.com/maps?cid=5311816781879981393" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Google · 5,0 ★
+      </a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <p>© Ótica Guariba</p>
+    <p class="note">Os itens da sacola ficam só neste aparelho até você enviar o pedido.</p>
+  </div>
+</footer>
+
+<!-- PRODUTO -->
+<dialog class="product glass" data-glass>
+  <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
+  <div class="product__pics"></div>
+  <div class="product__info">
+    <h3>Receituário OG</h3>
+    <p class="product__ref"></p>
+    <p class="product__price"></p>
+    <p class="product__desc">Armação de grau da vitrine oficial da Ótica Guariba. Lentes, receita e montagem são combinadas com a equipe pelo WhatsApp antes de fechar o pedido.</p>
+    <button class="btn btn--gold" type="button" data-add>Colocar na sacola</button>
+  </div>
+</dialog>
+
+<!-- SACOLA -->
+<aside class="bag glass" id="bag" data-glass aria-label="Sacola" hidden>
+  <div class="bag__head"><h3>Sacola</h3><button class="x" type="button" data-close aria-label="Fechar sacola">×</button></div>
+  <ul class="bag__items"></ul>
+  <p class="bag__empty">Sua sacola está vazia. Escolha uma armação para começar.</p>
+  <form class="bag__form">
+    <fieldset>
+      <legend>Como você quer receber?</legend>
+      <label><input type="radio" name="ship" value="Retirar na loja (Rua Nove de Julho, 782)" checked> Retirar na loja</label>
+      <label><input type="radio" name="ship" value="Entrega (frete a combinar)"> Entrega em casa, frete a combinar</label>
+    </fieldset>
+    <label class="field">Seu nome<input name="nome" autocomplete="name" required></label>
+    <p class="bag__total">Total <b>R$ 0,00</b></p>
+    <button class="btn btn--gold" type="submit">Enviar pedido pelo WhatsApp</button>
+    <p class="note">A equipe confirma lentes, receita, pagamento e prazo com você na conversa.</p>
+  </form>
+</aside>
+<div class="scrim" hidden></div>
+
+<script src="app.js" type="module"></script>
+<script src="nav.js" type="module"></script>
+</body>
+</html>
