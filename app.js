@@ -20,6 +20,9 @@ const photo = $('.hero__photo');
 const vids = $$('.hero__video');
 if (reduced) vids.forEach(v => { v.pause(); v.removeAttribute('autoplay'); });
 else {
+  // iPhone em Modo de Pouca Energia bloqueia o autoplay: o pôster fica no lugar e o vídeo começa no primeiro toque
+  const kick = () => { if (vids[0].paused) vids[0].play().catch(() => {}); };
+  kick(); addEventListener('touchstart', kick, { once: true, passive: true });
   let cur = 0;
   vids.forEach((v, i) => v.addEventListener('timeupdate', () => {
     if (i !== cur || !v.duration || v.currentTime < v.duration - 1.4) return;
@@ -41,14 +44,15 @@ if (!reduced) {
 /* ---------- Experiência do foco (estados 02–06) ---------- */
 const focus = $('.focus'), stage = $('.focus__stage');
 const lenses = $$('.lens'), bubbleQ = $('.bubble--q'), bubbleA = $('.bubble--a'), end = $('.focus__end');
-const sharp = $('.focus__text--sharp');
+const sharp = $('.focus__text--sharp'), blurText = $('.focus__text--blur');
 
 function renderFocus(p) {
   const s = stage.style;
   // texto estático: só o desfoque muda. Começa embaçado e clareia enquanto os óculos encaixam.
   const clear = span(p, .56, .76);
   s.setProperty('--p', p);
-  s.setProperty('--blur', `${14 * (1 - clear * clear * (3 - 2 * clear))}px`);
+  // filtro e máscara vão prontos no elemento: o Safari do iPhone não redesenha filter/mask quando só a variável CSS muda
+  blurText.style.filter = `blur(${14 * (1 - clear * clear * (3 - 2 * clear))}px)`;
 
   const g = backOut(span(p, .36, .66)), out = span(p, .8, .9);
   s.setProperty('--sc', lerp(3.5, 1, g) + out * 2.2);
@@ -61,15 +65,9 @@ function renderFocus(p) {
   const st = sharp.getBoundingClientRect(); // a máscara usa a caixa do próprio texto
   const visible = p > .4;
   const [l1, l2] = lenses.map(l => l.getBoundingClientRect());
-  sharp.style.setProperty('--l1x', `${l1.left + l1.width / 2 - st.left}px`);
-  sharp.style.setProperty('--l1y', `${l1.top + l1.height / 2 - st.top}px`);
-  sharp.style.setProperty('--l2x', `${l2.left + l2.width / 2 - st.left}px`);
-  sharp.style.setProperty('--l2y', `${l2.top + l2.height / 2 - st.top}px`);
+  const ell = (l, i) => `radial-gradient(${visible ? l.width / 2 : 0}px ${visible ? l.height / 2 : 0}px at ${l.left + l.width / 2 - st.left}px ${l.top + l.height / 2 - st.top}px, #000 94%, transparent 100%)`;
   // dentro das lentes já é nítido; fora, o desfoque some gradualmente (sem máscara que se abre)
-  [l1, l2].forEach((l, i) => {
-    sharp.style.setProperty(`--r${i + 1}x`, `${visible ? l.width / 2 : 0}px`);
-    sharp.style.setProperty(`--r${i + 1}y`, `${visible ? l.height / 2 : 0}px`);
-  });
+  sharp.style.webkitMaskImage = sharp.style.maskImage = [l1, l2].map(ell).join(', ');
 
   bubbleQ.classList.toggle('on', p > .08 && p < .52);
   bubbleA.classList.toggle('on', p > .74);
@@ -373,7 +371,7 @@ renderBag();
 const chart = $('.chart');
 const simCta = $('.exam .cta');
 $('[data-sim]').addEventListener('input', e => {
-  chart.style.setProperty('--blur', `${e.target.value}px`);
+  chart.style.filter = `blur(${e.target.value}px)`;
   if (e.target.value >= 6) simCta.hidden = false; // aparece no embaçado forte e fica
 });
 

@@ -1092,3 +1092,16 @@ html.fs-up .lz__steps h3 { font-size: min(calc(clamp(34px, 4vw, 60px) * var(--fs
   .shop__all { margin-top: 4px; font-size: calc(14px * var(--fs, 1)); }
   .shop__stage { height: clamp(210px, 34svh, 300px); }
 }
+
+/* ---------- Safari do iPhone ---------- */
+/* vídeo de fundo: sem botão de play nem controles nativos (quando o autoplay é bloqueado, fica o pôster) */
+.hero__video { pointer-events: none; }
+.hero__video::-webkit-media-controls, .hero__video::-webkit-media-controls-start-playback-button,
+.hero__video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
+/* lente: o Safari ignora o recorte de border-radius + overflow quando o filho anima; clip-path ele respeita */
+.lz__lens { -webkit-clip-path: circle(50%); clip-path: circle(50%); }
+.lz__stage { -webkit-clip-path: inset(0 round 22px); clip-path: inset(0 round 22px); }
+/* com o recorte, o aro dourado passa a ser desenhado por dentro da borda */
+.lz__lens { box-shadow: none; }
+.lz__lens::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 0 3px #c9a24a, inset 0 0 0 4px rgba(255,236,180,.7), inset 0 0 28px rgba(0,0,0,.35); }
