@@ -16,23 +16,43 @@ $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank
 
 /* ---------- Hero: parallax e reflexo nas lentes seguem o cursor ---------- */
 const photo = $('.hero__photo');
-// vídeo de fundo: dois players alternam com fusão de 1.2s perto do fim, para o loop não ter corte visível
-const vids = $$('.hero__video');
+// vídeo de fundo: dois players alternam com fusão de 1.2s perto do fim, para o loop não ter corte visível.
+// Os vídeos ficam por baixo de um <canvas> que copia os quadros: alguns navegadores de iPhone desenham um botão
+// de play/pausa por cima de qualquer <video> visível, e esse botão não some com CSS. No canvas ele não existe.
+const vids = $$('.hero__video'), media = $('.hero__media');
+const cv = Object.assign(document.createElement('canvas'), { className: 'hero__canvas' });
+cv.setAttribute('aria-hidden', 'true'); media.append(cv);
+const cx = cv.getContext('2d'), poster = Object.assign(new Image(), { src: vids[0].getAttribute('poster') });
+let cur = 0, fadeAt = -1e9, heroOn = true;
+function fitHero() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); }
+new ResizeObserver(() => { fitHero(); paintHero(); }).observe(cv);
+function coverHero(src, w, h, alpha) { // mesmo enquadramento do object-fit: cover; object-position: 78% 40%
+  if (!w || !h) return;
+  const k = Math.max(cv.width / w, cv.height / h), dw = w * k, dh = h * k;
+  cx.globalAlpha = alpha; cx.drawImage(src, (cv.width - dw) * .78, (cv.height - dh) * .4, dw, dh);
+}
+function paintHero() {
+  const v = vids[cur], prev = vids[1 - cur], t = Math.min(1, (performance.now() - fadeAt) / 1200);
+  if (v.readyState < 2 && (t >= 1 || prev.readyState < 2)) return coverHero(poster, poster.naturalWidth, poster.naturalHeight, 1);
+  if (t < 1 && prev.readyState >= 2) coverHero(prev, prev.videoWidth, prev.videoHeight, 1);
+  if (v.readyState >= 2) coverHero(v, v.videoWidth, v.videoHeight, t < 1 ? t : 1);
+}
+poster.onload = paintHero;
 if (reduced) vids.forEach(v => { v.pause(); v.removeAttribute('autoplay'); });
 else {
   // iPhone em Modo de Pouca Energia bloqueia o autoplay: o pôster fica no lugar e o vídeo começa no primeiro toque
-  const kick = () => { if (vids[0].paused) vids[0].play().catch(() => {}); };
+  const kick = () => { if (vids[cur].paused) vids[cur].play().catch(() => {}); };
   kick(); addEventListener('touchstart', kick, { once: true, passive: true });
-  let cur = 0;
   vids.forEach((v, i) => v.addEventListener('timeupdate', () => {
     if (i !== cur || !v.duration || v.currentTime < v.duration - 1.4) return;
     const next = vids[1 - i];
     next.currentTime = 0;
     next.play().catch(() => {});
-    next.classList.add('is-on'); v.classList.remove('is-on');
-    cur = 1 - i;
+    cur = 1 - i; fadeAt = performance.now();
     setTimeout(() => v.pause(), 1500);
   }));
+  new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(media);
+  (function loop() { if (heroOn) paintHero(); requestAnimationFrame(loop); })();
 }
 if (!reduced) {
   addEventListener('pointermove', e => {
@@ -68,6 +88,7 @@ function renderFocus(p) {
   const ell = (l, i) => `radial-gradient(${visible ? l.width / 2 : 0}px ${visible ? l.height / 2 : 0}px at ${l.left + l.width / 2 - st.left}px ${l.top + l.height / 2 - st.top}px, #000 94%, transparent 100%)`;
   // dentro das lentes já é nítido; fora, o desfoque some gradualmente (sem máscara que se abre)
   sharp.style.webkitMaskImage = sharp.style.maskImage = [l1, l2].map(ell).join(', ');
+  sharp.style.visibility = visible ? 'visible' : 'hidden';
 
   bubbleQ.classList.toggle('on', p > .08 && p < .52);
   bubbleA.classList.toggle('on', p > .74);
