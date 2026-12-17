@@ -117,6 +117,37 @@ addForm.addEventListener('submit', async e => {
   if (save()) { f.reset(); renderProducts(); } else A.products.pop();
 });
 
+// ---------- Promoções e notícias (seção #novidades do site) ----------
+const today = () => new Date().toLocaleDateString('sv'); // AAAA-MM-DD no fuso do navegador
+const dmy = d => d.split('-').reverse().join('/');
+function renderNews() {
+  const list = A.news || [];
+  $('.adm-news').innerHTML = list.length ? list.map(n => `
+    <li data-id="${n.id}">
+      ${n.img ? `<img src="${esc(n.img)}" alt="">` : '<span class="adm-news__noimg" aria-hidden="true"></span>'}
+      <div><small>${n.kind === 'promo' ? 'Promoção' : 'Notícia'}${n.until ? ` · até ${dmy(n.until)}${n.until < today() ? ' · <b>vencida, fora do site</b>' : ''}` : ''}</small>
+      <b>${esc(n.title)}</b><p>${esc(n.text)}</p></div>
+      <button class="btn btn--line adm-del" type="button">Excluir</button>
+    </li>`).join('') : '<li class="adm-news__empty">Nenhuma ainda. Enquanto a lista estiver vazia, a seção não aparece no site.</li>';
+}
+const newsForm = $('.adm-news-add');
+newsForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = newsForm, title = f.titulo.value.trim(), text = f.texto.value.trim(), file = f.foto.files[0];
+  const err = !title ? 'Escreva o título.' : !text ? 'Escreva o texto.' : file && !file.type.startsWith('image/') ? 'O arquivo precisa ser uma imagem.' : f.ate.value && f.ate.value < today() ? 'A data de validade já passou.' : '';
+  if (err) return flash(err);
+  let img = ''; if (file) { try { img = await shrink(file); } catch { return flash('Não consegui abrir essa foto. Tente outra.'); } }
+  const item = { id: 'V' + Date.now().toString(36).toUpperCase(), kind: f.tipo.value, title, text, until: f.ate.value || '', img };
+  A.news = [item, ...(A.news || [])];
+  if (save()) { f.reset(); renderNews(); } else A.news.shift();
+});
+$('.adm-news').addEventListener('click', e => {
+  if (!e.target.closest('.adm-del')) return;
+  const id = e.target.closest('li').dataset.id, n = A.news.find(x => x.id === id);
+  if (!confirm(`Excluir "${n.title}"? Não dá para desfazer.`)) return;
+  A.news = A.news.filter(x => x.id !== id); save(); renderNews();
+});
+
 // ---------- Textos (marcados com data-edit nas páginas) ----------
 async function renderTexts() {
   const defaults = new Map();
@@ -145,13 +176,13 @@ $('.adm-texts').addEventListener('click', e => {
 });
 
 $('[data-zerar]').onclick = () => {
-  if (!confirm('Desfazer todas as mudanças de produtos e textos feitas neste navegador?')) return;
-  A = {}; localStorage.removeItem(ADMIN_KEY); renderProducts(); renderTexts(); flash('Tudo voltou ao original.');
+  if (!confirm('Desfazer todas as mudanças de produtos, promoções, notícias e textos feitas neste navegador?')) return;
+  A = {}; localStorage.removeItem(ADMIN_KEY); renderProducts(); renderNews(); renderTexts(); flash('Tudo voltou ao original.');
 };
 
 function start() {
   login.hidden = true; panel.hidden = false;
-  renderProducts(); renderTexts();
+  renderProducts(); renderNews(); renderTexts();
   $('h1', panel).focus();
 }
 if (sessionStorage.getItem(SESSION) === '1') start();

@@ -1,6 +1,6 @@
 // Ótica Guariba: experiência do foco, catálogo real (vitrine SSÓtica), sacola → pedido no WhatsApp, liquid glass.
 const WA = '551632319306';
-import { PRODUCTS, ALL, CATS } from './catalogo.js';
+import { PRODUCTS, ALL, CATS, loadAdmin } from './catalogo.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -13,6 +13,30 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---------- Promoções e notícias do painel (seção #novidades); vencidas saem sozinhas ---------- */
+{
+  const today = new Date().toLocaleDateString('sv');
+  const items = (loadAdmin().news || []).filter(n => !n.until || n.until >= today);
+  const sec = $('#novidades');
+  if (sec && items.length) {
+    const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+    $('.news__list', sec).append(...items.map(n => {
+      const card = el('article', 'news__card glass'), body = el('div', 'news__body');
+      if (n.img) { const img = el('img'); img.src = n.img; img.alt = ''; img.loading = 'lazy'; card.append(img); }
+      body.append(el('span', 'news__tag', n.kind === 'promo' ? 'Promoção' : 'Notícia'), el('h3', '', n.title), el('p', '', n.text));
+      if (n.until) body.append(el('p', 'news__until', `Válida até ${n.until.split('-').reverse().join('/')}`));
+      if (n.kind === 'promo') {
+        const a = el('a', 'btn btn--gold', 'Quero essa promoção');
+        Object.assign(a, { href: waLink(`Olá! Vi no site a promoção "${n.title}" e quero saber mais.`), target: '_blank', rel: 'noopener' });
+        body.append(a);
+      }
+      card.append(body); return card;
+    }));
+    sec.classList.toggle('news--one', items.length === 1);
+    sec.hidden = false;
+  }
+}
 
 /* ---------- Hero: parallax e reflexo nas lentes seguem o cursor ---------- */
 const photo = $('.hero__photo');

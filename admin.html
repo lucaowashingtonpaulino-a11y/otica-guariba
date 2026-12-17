@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1456">
+<link rel="stylesheet" href="styles.css?v=1530">
 </head>
 <body class="adm-page">
 
@@ -57,6 +57,22 @@
     </form>
   </section>
 
+  <section aria-labelledby="adm-n">
+    <h2 id="adm-n">Promoções e notícias</h2>
+    <p class="note">Aparecem numa seção logo abaixo da abertura do site, a mais nova primeiro. Com data de validade, a promoção sai do site sozinha depois desse dia.</p>
+    <ul class="adm-news"></ul>
+
+    <form class="adm-add adm-news-add glass">
+      <h3>Nova promoção ou notícia</h3>
+      <label class="field">Tipo<select name="tipo"><option value="promo">Promoção</option><option value="noticia">Notícia</option></select></label>
+      <label class="field">Título<input name="titulo" maxlength="80" required></label>
+      <label class="field">Válida até (opcional)<input name="ate" type="date"></label>
+      <label class="field">Foto (opcional)<input name="foto" type="file" accept="image/*"></label>
+      <label class="field adm-add__wide">Texto<textarea name="texto" rows="3" maxlength="400" required></textarea></label>
+      <button class="btn btn--gold" type="submit">Publicar no site</button>
+    </form>
+  </section>
+
   <section aria-labelledby="adm-t">
     <h2 id="adm-t">Textos do site</h2>
     <p class="note">Edite e clique fora da caixa para salvar.</p>
@@ -66,6 +82,6 @@
   <p><button class="adm-link" type="button" data-zerar>Desfazer todas as mudanças</button></p>
 </main>
 
-<script src="admin.js" type="module"></script>
+<script src="admin.js?v=1530" type="module"></script>
 </body>
 </html>
