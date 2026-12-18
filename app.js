@@ -1,4 +1,4 @@
-// Ótica Guariba: experiência do foco, catálogo real (vitrine SSÓtica), sacola → pedido no WhatsApp, liquid glass.
+// Óticas Guariba: experiência do foco, catálogo real (vitrine SSÓtica), sacola → pedido no WhatsApp, liquid glass.
 const WA = '551632319306';
 import { PRODUCTS, ALL, CATS, loadAdmin } from './catalogo.js';
 
@@ -350,7 +350,7 @@ function openProduct(p) {
   current = p;
   $('.product__pics', dlg).innerHTML = p.imgs.map((s, i) => `<img src="${s}" alt="${i ? '' : `${p.name}, modelo ${p.id}`}">`).join('');
   $('h3', dlg).textContent = p.name;
-  $('.product__desc', dlg).textContent = p.desc || (p.cat === 'armacoes' ? DESC : 'Produto da Ótica Guariba. A equipe confirma disponibilidade, uso e pagamento com você pelo WhatsApp.');
+  $('.product__desc', dlg).textContent = p.desc || (p.cat === 'armacoes' ? DESC : 'Produto das Óticas Guariba. A equipe confirma disponibilidade, uso e pagamento com você pelo WhatsApp.');
   $('.product__ref', dlg).textContent = `${p.cat === 'armacoes' ? '' : CATS[p.cat] + ' · '}Ref. ${p.id}`;
   $('.product__price', dlg).textContent = brl(p.cents);
   dlg.showModal();
@@ -920,6 +920,6 @@ if (!reduced) {
     const msg = !nome ? 'Escreva seu nome.' : !f.ok.checked ? 'Marque que aceita receber as promoções.' : '';
     err.textContent = msg; err.hidden = !msg;
     if (msg) return (nome ? f.ok : f.nome).focus();
-    open(waLink(`Olá! Sou ${nome} e quero receber as promoções exclusivas da Ótica Guariba neste WhatsApp.`), '_blank', 'noopener');
+    open(waLink(`Olá! Sou ${nome} e quero receber as promoções exclusivas das Óticas Guariba neste WhatsApp.`), '_blank', 'noopener');
   });
 }

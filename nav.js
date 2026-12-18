@@ -199,7 +199,7 @@ if (nav) {
   const onHome = !!document.getElementById('oculos');
   const B = onHome ? '' : 'index.html';
   const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const WA = 'https://wa.me/551632319306?text=' + encodeURIComponent('Olá! Vim pelo site da Ótica Guariba.');
+  const WA = 'https://wa.me/551632319306?text=' + encodeURIComponent('Olá! Vim pelo site das Óticas Guariba.');
   const LENSES = [
     ['Monofocal', 'Um grau só, para longe ou para perto', 'miopia hipermetropia astigmatismo'],
     ['Multifocal', 'Longe, meia distância e perto na mesma lente', 'progressiva bifocal vista cansada presbiopia 40'],
